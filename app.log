@@ -1,0 +1,127 @@
+Starting operation monitoring system...
+Using database: bdc_ctl connected to bdc-cdh.master.mysql.prd.wlcb.belle.lan
+ * Serving Flask app 'app'
+ * Debug mode: on
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.220.251:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug: * Restarting with stat
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 714-136-589
+INFO:app.routes.bdc_routes:API请求BDC数据: 从 2025-05-03 到 2025-05-16
+INFO:app.services.bdc_service:开始日期解析为: 2025-05-03 00:00:00
+INFO:app.services.bdc_service:结束日期解析为: 2025-05-16 00:00:00
+INFO:app.models.bdc_model:查询BDC数据: 从 2025-05-03 到 2025-05-16
+INFO:app.models.database:执行查询: 
+        SELECT 
+            id,
+            project_code,
+            flow_name as name,
+          ... 参数: ('2025-05-03', '2025-05-16')
+INFO:app.models.database:创建SSH隧道: 10.252.128.34:22
+INFO:paramiko.transport:Connected (version 2.0, client OpenSSH_8.7)
+INFO:paramiko.transport:Authentication (password) successful!
+INFO:app.models.database:SSH隧道已创建, 本地端口: 3306
+INFO:app.models.database:开始执行SQL查询
+INFO:app.models.database:查询执行完成，返回 182 条结果
+INFO:app.models.bdc_model:BDC查询成功，返回 182 条记录
+INFO:app.services.bdc_service:成功获取BDC数据: 182行, 包含列: ['id', 'project_code', 'name', 'flag', 'flag_name', 'exec_time', 'p_day', 'trans_flag', 'base_time', 'sync_time', 'exec_time_minutes']
+INFO:app.utils.data_utils:Preparing chart data, input DataFrame contains 182 rows and 11 columns
+INFO:app.utils.data_utils:Successfully converted p_day column to datetime type
+INFO:app.utils.data_utils:Data date range: 2025-05-03 00:00:00 to 2025-05-16 00:00:00
+INFO:app.utils.data_utils:Contains 14 different dates
+INFO:app.utils.data_utils:Execution time (minutes) range: min 0.00, max 756.82, avg 277.97
+INFO:app.services.bdc_service:图表数据准备完成，包含 182 行数据
+INFO:app.routes.bdc_routes:成功获取BDC图表数据，JSON大小约 20 KB
+INFO:werkzeug:127.0.0.1 - - [16/May/2025 18:05:27] "GET /api/bdc/data?start_date=2025-05-03&end_date=2025-05-16 HTTP/1.1" 200 -
+INFO:app.routes.bdc_routes:API请求BDC详细数据: 从 2025-05-03 到 2025-05-16, 限制 1000 条记录
+INFO:app.services.bdc_service:查询详细数据: 开始日期=2025-05-03 00:00:00, 结束日期=2025-05-16 00:00:00, 限制=1000
+INFO:app.models.bdc_model:查询详细BDC数据: 从 2025-05-03 到 2025-05-16
+INFO:app.models.database:执行查询: 
+        SELECT 
+            id,
+            project_code,
+            flow_name as name,
+          ... 参数: ('2025-05-03', '2025-05-16', 1000)
+INFO:app.models.database:开始执行SQL查询
+INFO:app.models.database:查询执行完成，返回 182 条结果
+INFO:app.models.bdc_model:BDC详细查询成功，返回 182 条记录
+INFO:app.services.bdc_service:详细数据查询成功，转换为 182 条记录
+INFO:app.routes.bdc_routes:成功获取BDC详细数据，共 182 条记录
+INFO:werkzeug:127.0.0.1 - - [16/May/2025 18:05:29] "GET /api/bdc/details?start_date=2025-05-03&end_date=2025-05-16 HTTP/1.1" 200 -
+INFO:app.routes.bdc_routes:API请求BDC数据: 从 2025-05-10 到 2025-05-16
+INFO:app.services.bdc_service:开始日期解析为: 2025-05-10 00:00:00
+INFO:app.services.bdc_service:结束日期解析为: 2025-05-16 00:00:00
+INFO:app.models.bdc_model:查询BDC数据: 从 2025-05-10 到 2025-05-16
+INFO:app.models.database:执行查询: 
+        SELECT 
+            id,
+            project_code,
+            flow_name as name,
+          ... 参数: ('2025-05-10', '2025-05-16')
+INFO:app.models.database:开始执行SQL查询
+INFO:app.models.database:查询执行完成，返回 91 条结果
+INFO:app.models.bdc_model:BDC查询成功，返回 91 条记录
+INFO:app.services.bdc_service:成功获取BDC数据: 91行, 包含列: ['id', 'project_code', 'name', 'flag', 'flag_name', 'exec_time', 'p_day', 'trans_flag', 'base_time', 'sync_time', 'exec_time_minutes']
+INFO:app.utils.data_utils:Preparing chart data, input DataFrame contains 91 rows and 11 columns
+INFO:app.utils.data_utils:Successfully converted p_day column to datetime type
+INFO:app.utils.data_utils:Data date range: 2025-05-10 00:00:00 to 2025-05-16 00:00:00
+INFO:app.utils.data_utils:Contains 7 different dates
+INFO:app.utils.data_utils:Execution time (minutes) range: min 135.98, max 756.82, avg 284.91
+INFO:app.services.bdc_service:图表数据准备完成，包含 91 行数据
+INFO:app.routes.bdc_routes:成功获取BDC图表数据，JSON大小约 15 KB
+INFO:werkzeug:127.0.0.1 - - [16/May/2025 18:06:29] "GET /api/bdc/data?start_date=2025-05-10&end_date=2025-05-16 HTTP/1.1" 200 -
+INFO:app.routes.bdc_routes:API请求BDC详细数据: 从 2025-05-10 到 2025-05-16, 限制 1000 条记录
+INFO:app.services.bdc_service:查询详细数据: 开始日期=2025-05-10 00:00:00, 结束日期=2025-05-16 00:00:00, 限制=1000
+INFO:app.models.bdc_model:查询详细BDC数据: 从 2025-05-10 到 2025-05-16
+INFO:app.models.database:执行查询: 
+        SELECT 
+            id,
+            project_code,
+            flow_name as name,
+          ... 参数: ('2025-05-10', '2025-05-16', 1000)
+INFO:app.models.database:开始执行SQL查询
+INFO:app.models.database:查询执行完成，返回 91 条结果
+INFO:app.models.bdc_model:BDC详细查询成功，返回 91 条记录
+INFO:app.services.bdc_service:详细数据查询成功，转换为 91 条记录
+INFO:app.routes.bdc_routes:成功获取BDC详细数据，共 91 条记录
+INFO:werkzeug:127.0.0.1 - - [16/May/2025 18:06:32] "GET /api/bdc/details?start_date=2025-05-10&end_date=2025-05-16 HTTP/1.1" 200 -
+INFO:app.routes.bdc_routes:API请求BDC数据: 从 2025-04-17 到 2025-05-16
+INFO:app.services.bdc_service:开始日期解析为: 2025-04-17 00:00:00
+INFO:app.services.bdc_service:结束日期解析为: 2025-05-16 00:00:00
+INFO:app.models.bdc_model:查询BDC数据: 从 2025-04-17 到 2025-05-16
+INFO:app.models.database:执行查询: 
+        SELECT 
+            id,
+            project_code,
+            flow_name as name,
+          ... 参数: ('2025-04-17', '2025-05-16')
+INFO:app.models.database:开始执行SQL查询
+INFO:app.models.database:查询执行完成，返回 390 条结果
+INFO:app.models.bdc_model:BDC查询成功，返回 390 条记录
+INFO:app.services.bdc_service:成功获取BDC数据: 390行, 包含列: ['id', 'project_code', 'name', 'flag', 'flag_name', 'exec_time', 'p_day', 'trans_flag', 'base_time', 'sync_time', 'exec_time_minutes']
+INFO:app.utils.data_utils:Preparing chart data, input DataFrame contains 390 rows and 11 columns
+INFO:app.utils.data_utils:Successfully converted p_day column to datetime type
+INFO:app.utils.data_utils:Data date range: 2025-04-17 00:00:00 to 2025-05-16 00:00:00
+INFO:app.utils.data_utils:Contains 30 different dates
+INFO:app.utils.data_utils:Execution time (minutes) range: min 0.00, max 756.82, avg 278.50
+INFO:app.services.bdc_service:图表数据准备完成，包含 390 行数据
+INFO:app.routes.bdc_routes:成功获取BDC图表数据，JSON大小约 31 KB
+INFO:werkzeug:127.0.0.1 - - [16/May/2025 18:07:46] "GET /api/bdc/data?start_date=2025-04-17&end_date=2025-05-16 HTTP/1.1" 200 -
+INFO:app.routes.bdc_routes:API请求BDC详细数据: 从 2025-04-17 到 2025-05-16, 限制 1000 条记录
+INFO:app.services.bdc_service:查询详细数据: 开始日期=2025-04-17 00:00:00, 结束日期=2025-05-16 00:00:00, 限制=1000
+INFO:app.models.bdc_model:查询详细BDC数据: 从 2025-04-17 到 2025-05-16
+INFO:app.models.database:执行查询: 
+        SELECT 
+            id,
+            project_code,
+            flow_name as name,
+          ... 参数: ('2025-04-17', '2025-05-16', 1000)
+INFO:app.models.database:开始执行SQL查询
+INFO:app.models.database:查询执行完成，返回 390 条结果
+INFO:app.models.bdc_model:BDC详细查询成功，返回 390 条记录
+INFO:app.services.bdc_service:详细数据查询成功，转换为 390 条记录
+INFO:app.routes.bdc_routes:成功获取BDC详细数据，共 390 条记录
+INFO:werkzeug:127.0.0.1 - - [16/May/2025 18:07:49] "GET /api/bdc/details?start_date=2025-04-17&end_date=2025-05-16 HTTP/1.1" 200 -
